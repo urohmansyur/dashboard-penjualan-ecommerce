@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Analisis Penjualan Retail E-Commerce 2024</title>
+  <meta name="description" content="Dashboard interaktif penjualan retail e-commerce 2024: penjualan per kategori, tren bulanan, dan proporsi segmen pelanggan.">
+  <meta name="theme-color" content="#16296b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316296b'/%3E%3Cpath d='M11 5h10l4 4v18H7V9z' fill='%23ffcf3f'/%3E%3Ccircle cx='16' cy='10' r='2' fill='%2316296b'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Chart.js dimuat dari CDN. Atribut defer menjaga urutan: Chart.js, lalu data.js, lalu script.js -->
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+
+  <header class="kepala">
+    <div class="wadah kepala__isi">
+      <div>
+        <h1 data-meta="judul">Dashboard Analisis Penjualan Retail E-Commerce 2024</h1>
+        <p class="kepala__subjudul">Kategori apa yang paling laku, kapan penjualan naik, dan siapa pembelinya sepanjang tahun 2024.</p>
+      </div>
+      <dl class="info">
+        <div>
+          <dt>Periode</dt>
+          <dd data-meta="periode">Januari – Desember 2024</dd>
+        </div>
+        <div>
+          <dt>Sumber data</dt>
+          <dd><a href="https://www.kaggle.com/datasets/rohitsahoo/sales-forecasting" target="_blank" rel="noopener" data-meta="sumber">Adaptasi Superstore Sales Dataset (Kaggle)</a></dd>
+        </div>
+        <div>
+          <dt>Mata uang</dt>
+          <dd data-meta="mataUang">USD ($)</dd>
+        </div>
+      </dl>
+    </div>
+  </header>
+
+  <main class="wadah">
+
+    <noscript>
+      <p class="pesan">Dashboard ini membutuhkan JavaScript. Aktifkan JavaScript di browser, lalu muat ulang halaman.</p>
+    </noscript>
+
+    <section aria-label="Ringkasan metrik utama">
+      <!-- Diisi oleh script.js dari dashboardData.kpi -->
+      <ul class="kpi" id="daftar-kpi"></ul>
+    </section>
+
+    <section class="grid-grafik" aria-label="Visualisasi data penjualan">
+
+      <article class="panel panel--lebar">
+        <h2 id="judul-tren">Tren Penjualan Bulanan 2024</h2>
+        <p class="panel__keterangan">Nilai penjualan setiap bulan dari Januari hingga Desember, dalam USD</p>
+        <div class="grafik grafik--tren">
+          <canvas id="grafik-tren" role="img" aria-labelledby="judul-tren" aria-describedby="insight-tren"></canvas>
+        </div>
+        <p class="insight"><strong>Insight:</strong> <span id="insight-tren"></span></p>
+        <details class="data">
+          <summary>Lihat data dalam tabel</summary>
+          <div class="data__gulir"><table id="tabel-tren"></table></div>
+        </details>
+      </article>
+
+      <article class="panel">
+        <h2 id="judul-kategori">Penjualan per Kategori Produk</h2>
+        <p class="panel__keterangan">Perbandingan total penjualan lima kategori sepanjang 2024, dalam USD</p>
+        <div class="grafik grafik--kategori">
+          <canvas id="grafik-kategori" role="img" aria-labelledby="judul-kategori" aria-describedby="insight-kategori"></canvas>
+        </div>
+        <p class="insight"><strong>Insight:</strong> <span id="insight-kategori"></span></p>
+        <details class="data">
+          <summary>Lihat data dalam tabel</summary>
+          <div class="data__gulir"><table id="tabel-kategori"></table></div>
+        </details>
+      </article>
+
+      <article class="panel">
+        <h2 id="judul-segmen">Proporsi Penjualan per Segmen Pelanggan</h2>
+        <p class="panel__keterangan">Komposisi total penjualan menurut jenis pembeli, dalam persen</p>
+        <div class="grafik grafik--segmen">
+          <canvas id="grafik-segmen" role="img" aria-labelledby="judul-segmen" aria-describedby="insight-segmen"></canvas>
+        </div>
+        <p class="insight"><strong>Insight:</strong> <span id="insight-segmen"></span></p>
+        <details class="data">
+          <summary>Lihat data dalam tabel</summary>
+          <div class="data__gulir"><table id="tabel-segmen"></table></div>
+        </details>
+      </article>
+
+    </section>
+  </main>
+
+  <footer class="wadah kaki">
+    <p>Data: <a href="https://www.kaggle.com/datasets/rohitsahoo/sales-forecasting" target="_blank" rel="noopener" data-meta="sumber">Adaptasi Superstore Sales Dataset (Kaggle)</a>. Kategori, periode, dan nominal telah disesuaikan untuk keperluan pembelajaran.</p>
+  </footer>
+
+</body>
+</html>
